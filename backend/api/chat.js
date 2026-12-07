@@ -58,7 +58,7 @@ Be concise, friendly, and actionable in your responses. Format with markdown whe
 
         const stream = await groq.chat.completions.create({
             messages,
-            model: 'llama-3.3-70b-versatile',
+            model: 'openai/gpt-oss-120b',
             stream: true,
         });
 
