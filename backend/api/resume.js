@@ -89,7 +89,7 @@ router.post('/ai-suggest', requireAuth, async (req, res) => {
     Current content: ${content}
     
     Return ONLY the improved text, no explanations. Make it ATS-friendly, concise, and impactful. Use action verbs.` }],
-            model: 'llama-3.3-70b-versatile',
+            model: 'openai/gpt-oss-120b',
         });
 
         res.json({ suggestion: completion.choices[0].message.content.trim() });
@@ -127,7 +127,7 @@ router.post('/ats-check', requireAuth, async (req, res) => {
                             ]
                         }
                     ],
-                    model: 'llama-3.2-11b-vision-preview',
+                    model: 'openai/gpt-oss-120b',
                 });
                 jobDescription = visionResponse.choices[0].message.content.trim();
                 console.log('JD Vision Extracted successfully, length:', jobDescription.length);
@@ -166,7 +166,7 @@ Return ONLY the JSON object.`;
 
         const completion = await groq.chat.completions.create({
             messages: [{ role: 'user', content: prompt }],
-            model: 'llama-3.3-70b-versatile',
+            model: 'openai/gpt-oss-120b',
             response_format: { type: 'json_object' }
         });
 
