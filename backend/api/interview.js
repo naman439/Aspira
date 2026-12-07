@@ -46,7 +46,16 @@ RULES:
 4. ${type === 'behavioral' ? 'All questions should be behavioral (STAR format)' : type === 'technical' ? 'All questions should be technical/coding focused' : 'Mix of behavioral and technical questions'}.
 5. Make questions fresh and varied — avoid cliché "tell me about yourself" type questions.
 
-Return ONLY a JSON array: [{"question": "...", "type": "technical|behavioral", "category": "..."}]`;
+Return ONLY a JSON object in this format:
+{
+  "questions": [
+    {
+      "question": "...",
+      "type": "technical",
+      "category": "..."
+    }
+  ]
+}`;
 
         const completion = await groq.chat.completions.create({
             messages: [{ role: 'user', content: prompt }],
